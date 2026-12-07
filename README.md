@@ -62,6 +62,24 @@ Push changes to the `main` branch on GitHub and Vercel redeploys automatically.
 | `ojt_status` | Final status after OJT: Cleared / Exit / OJT Extended |
 | `exit_date` | date the rep exited (only when Final status is Exit) |
 
+## QA report (per rep)
+
+The Report tab shows batch summary cards and a **Flags** column. Click **Open** on a
+row (or **View QA report** in the detail view) for a full QA-style report. The report
+shows a composite score (avg FRC × 10) with a grade, stat cards, a flag log (L3 / L2 / L1),
+a checklist, the FRC and OJT breakdowns and recommended actions. Use
+**Download HTML Report** to save it as a single file.
+
+Flags are worked out from the saved entry, nothing extra is stored:
+
+| Severity | When |
+| --- | --- |
+| L3 Critical | FRC Not Cleared, or Final status is Exit |
+| L2 Major | an FRC round below the pass mark (7/10), or OJT Extended |
+| L1 Minor | FRC result still Pending/blank, or a checkpoint date has passed without both counts |
+
+The pass mark is `PASS_SCORE` in `index.html`.
+
 ## Notes
 
 - **Everyone with the link shares the same entries** and can add, edit and delete them.

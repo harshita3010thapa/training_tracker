@@ -77,7 +77,7 @@
   :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px;}
   .mono{font-family:var(--font-data); font-variant-numeric:tabular-nums; font-size:.94em;}
 
-  .shell{max-width:1000px; margin:0 auto; padding-block:24px 56px;}
+  .shell{max-width:1120px; margin:0 auto; padding-block:24px 56px;}
 
   /* ---------- header band ---------- */
   header.top{
@@ -290,6 +290,166 @@
   table.rep-grid .in-score{width:60px; text-align:right; padding:6px 7px;}
   table.rep-grid .avg-cell{width:52px; color:var(--accent); font-weight:600; font-size:13px;}
 
+  /* ---------- batch summary (report tab) ---------- */
+  .kpi-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-bottom:18px;}
+  @media (max-width:720px){ .kpi-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width:420px){ .kpi-grid{grid-template-columns:1fr;} }
+  .kpi{background:var(--surface); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:14px 16px; min-width:0;}
+  .kpi.good{background:var(--good-wash); border-color:var(--good-line);}
+  .kpi.warning{background:var(--warning-wash); border-color:var(--warning-line);}
+  .kpi.critical{background:var(--critical-wash); border-color:var(--critical-line);}
+  .kpi-label{font-family:var(--font-data); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);}
+  .kpi.good .kpi-label{color:var(--good);} .kpi.warning .kpi-label{color:var(--warning);} .kpi.critical .kpi-label{color:var(--critical);}
+  .kpi-value{font-family:var(--font-data); font-variant-numeric:tabular-nums; font-size:24px; font-weight:600; margin-top:4px; line-height:1.2; overflow-wrap:anywhere;}
+  .kpi-value small{font-size:13px; font-weight:500; color:var(--muted);}
+  .kpi-sub{font-family:var(--font-data); font-size:12px; color:var(--muted); margin-top:3px;}
+  .row-qa-btn{white-space:nowrap;}
+  #entryTable{min-width:940px;}
+  #entryTable .entry-name{white-space:nowrap;}
+
+  /* ---------- QA-style rep report (full screen) ---------- */
+  .qa-overlay{position:fixed; inset:0; z-index:110; background:var(--page); overflow-y:auto; padding:0 16px;}
+  .qa-shell{max-width:1040px; margin:0 auto; padding:20px 0 48px;}
+  .qa-topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+  .qa-report{display:flex; flex-direction:column; gap:18px;}
+  .qa-bar{background:#0f172a; color:#e2e8f0; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-card);}
+  .qa-bar-main{display:flex; align-items:center; gap:12px; padding:14px 18px; flex-wrap:wrap;}
+  .qa-logo{width:36px; height:36px; border-radius:9px; background:#3b6cf6; color:#fff; display:grid; place-items:center; font-weight:700; font-size:14px; flex:none;}
+  .qa-brand{font-weight:600; font-size:16px; color:#fff;}
+  .qa-tag{font-family:var(--font-data); font-size:11px; letter-spacing:.08em; color:#94a3b8; border:1px solid #334155; border-radius:6px; padding:2px 7px;}
+  .qa-slash{color:#475569;}
+  .qa-subject{font-family:var(--font-data); font-size:13px; color:#cbd5e1; min-width:0; overflow-wrap:anywhere; flex:1 1 200px;}
+  .qa-bar-chips{display:flex; gap:8px; margin-left:auto; flex-wrap:wrap;}
+  .qa-chip{font-family:var(--font-data); font-size:12.5px; font-weight:600; border-radius:8px; padding:6px 12px; border:1px solid #334155; color:#e2e8f0; background:#1e293b; display:inline-flex; align-items:center; gap:7px; white-space:nowrap;}
+  .qa-chip .dot{width:7px; height:7px; border-radius:99px;}
+  .qa-chip.critical{background:#3f1218; border-color:#9f1d2b; color:#fca5a5;} .qa-chip.critical .dot{background:#ef4444;}
+  .qa-chip.warning{background:#3a2a0b; border-color:#a16207; color:#fcd34d;} .qa-chip.warning .dot{background:#f59e0b;}
+  .qa-chip.neutral .dot{background:#94a3b8;}
+  .qa-chip.good{background:#0c2f22; border-color:#15803d; color:#86efac;} .qa-chip.good .dot{background:#22c55e;}
+  .qa-bar-meta{background:#0b1222; border-top:1px solid #1e293b; padding:10px 18px; font-family:var(--font-data); font-size:12px; color:#94a3b8; display:flex; gap:8px 18px; flex-wrap:wrap;}
+  .qa-bar-meta b{color:#e2e8f0; font-weight:600;}
+
+  .qa-card{background:var(--surface); border:1px solid var(--hairline); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:22px;}
+  .qa-card-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px;}
+  .qa-card-title{font-size:19px; font-weight:600; letter-spacing:-0.01em;}
+  .qa-card-caption{font-family:var(--font-data); font-size:12.5px; color:var(--muted); margin-top:3px;}
+  .qa-eyebrow{display:inline-flex; align-items:center; gap:7px; font-family:var(--font-data); font-size:11.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); background:var(--surface-2); border:1px solid var(--hairline); border-radius:99px; padding:4px 11px;}
+  .qa-eyebrow .dot{width:7px; height:7px; border-radius:99px; background:var(--accent);}
+  .qa-title{font-size:26px; font-weight:700; letter-spacing:-0.015em; margin:12px 0 10px; line-height:1.2;}
+  .qa-people{display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; border:1px solid var(--hairline); border-radius:12px; padding:7px 12px; margin-bottom:16px;}
+  .qa-avatar{width:28px; height:28px; border-radius:99px; display:grid; place-items:center; font-size:11px; font-weight:700; color:#fff; background:#1e293b; flex:none;}
+  .qa-avatar.alt{background:#5b5bd6;}
+  .qa-person{display:inline-flex; align-items:center; gap:7px; font-weight:600;}
+  .qa-role{font-family:var(--font-data); font-size:11px; font-weight:500; border-radius:5px; padding:1px 6px; background:var(--accent-wash); color:var(--accent);}
+  .qa-role.alt{background:var(--good-wash); color:var(--good);}
+  .qa-synthesis{border-left:3px solid var(--warning); background:var(--warning-wash); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:12px 16px; color:var(--ink-2); line-height:1.6;}
+  .qa-synthesis b{color:var(--ink);}
+  .qa-score{margin-top:18px; background:var(--surface-2); border:1px solid var(--hairline); border-radius:var(--radius); padding:18px; text-align:center;}
+  .qa-score-label{font-family:var(--font-data); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);}
+  .qa-ring{position:relative; width:132px; height:132px; margin:10px auto 14px;}
+  .qa-ring svg{transform:rotate(-90deg);}
+  .qa-ring-text{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+  .qa-ring-num{font-size:34px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums;}
+  .qa-ring-sub{font-family:var(--font-data); font-size:11px; color:var(--muted); margin-top:4px;}
+  .qa-score-split{display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left;}
+  @media (max-width:560px){ .qa-score-split{grid-template-columns:1fr;} }
+  .qa-split-box{background:var(--surface); border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:11px 14px;}
+  .qa-split-label{font-family:var(--font-data); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);}
+  .qa-split-value{font-family:var(--font-data); font-weight:600; font-size:16px; margin-top:3px;}
+  .qa-split-value small{color:var(--muted); font-weight:400; font-size:12.5px;}
+
+  .qa-stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;}
+  @media (max-width:720px){ .qa-stats{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width:440px){ .qa-stats{grid-template-columns:1fr;} }
+  .qa-stats .kpi{padding:16px 18px; border-radius:var(--radius);}
+  .qa-stats .kpi-value.text{font-family:var(--font-ui); font-size:19px; font-weight:600;}
+  .qa-stats .kpi.good .kpi-value.text{color:var(--good);} .qa-stats .kpi.warning .kpi-value.text{color:var(--warning);}
+
+  /* tabs are plain radio buttons + labels, so they also work in the downloaded file without script */
+  .qa-tabs{display:flex; flex-direction:column; gap:18px;}
+  .qa-radio{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none;}
+  .qa-nav{background:#1e293b; border-radius:var(--radius); padding:8px; display:flex; flex-direction:column; gap:4px;}
+  .qa-nav label{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px; border-radius:11px; color:#e2e8f0; font-weight:500; font-size:15px; flex-wrap:wrap; cursor:pointer;}
+  .qa-nav label:hover{background:#0f172a;}
+  .qa-nav .qa-chip{font-size:12px;}
+  #qaTab0:checked ~ .qa-nav label[for="qaTab0"], #qaTab1:checked ~ .qa-nav label[for="qaTab1"], #qaTab2:checked ~ .qa-nav label[for="qaTab2"]{background:var(--surface); color:var(--ink);}
+  #qaTab0:checked ~ .qa-nav label[for="qaTab0"] .qa-chip, #qaTab1:checked ~ .qa-nav label[for="qaTab1"] .qa-chip, #qaTab2:checked ~ .qa-nav label[for="qaTab2"] .qa-chip{background:var(--warning-wash); border-color:var(--warning-line); color:var(--warning);}
+  #qaTab0:focus-visible ~ .qa-nav label[for="qaTab0"], #qaTab1:focus-visible ~ .qa-nav label[for="qaTab1"], #qaTab2:focus-visible ~ .qa-nav label[for="qaTab2"]{outline:2px solid #60a5fa; outline-offset:2px;}
+  .qa-panel{display:none; flex-direction:column; gap:18px;}
+  #qaTab0:checked ~ .qa-panels .qa-p0, #qaTab1:checked ~ .qa-panels .qa-p1, #qaTab2:checked ~ .qa-panels .qa-p2{display:flex;}
+  .qa-grade{display:inline-block; font-family:var(--font-data); font-size:12px; font-weight:600; border-radius:7px; padding:4px 10px; margin:-4px 0 14px; border:1px solid var(--hairline); background:var(--surface);}
+  .qa-grade.good{background:var(--good-wash); border-color:var(--good-line); color:var(--good);}
+  .qa-grade.warning{background:var(--warning-wash); border-color:var(--warning-line); color:var(--warning);}
+  .qa-grade.critical{background:var(--critical-wash); border-color:var(--critical-line); color:var(--critical);}
+  .qa-bars{display:flex; flex-direction:column; gap:14px;}
+  .qa-bar-row{display:grid; grid-template-columns:110px 1fr 120px; align-items:center; gap:14px;}
+  @media (max-width:560px){ .qa-bar-row{grid-template-columns:80px 1fr; } .qa-bar-row .qa-bar-note{grid-column:1 / -1;} }
+  .qa-bar-name{font-weight:600;}
+  .qa-track{height:10px; border-radius:99px; background:var(--surface-3); overflow:hidden;}
+  .qa-track > span{display:block; height:100%; border-radius:99px;}
+  .qa-bar-note{font-family:var(--font-data); font-size:12.5px; color:var(--muted); text-align:right;}
+  .qa-steps{display:flex; flex-direction:column;}
+  .qa-step{display:grid; grid-template-columns:28px 1fr auto; gap:12px; padding:12px 0; border-bottom:1px solid var(--hairline); align-items:start;}
+  .qa-step:last-child{border-bottom:none;}
+  .qa-step-ico{width:24px; height:24px; border-radius:99px; display:grid; place-items:center; font-size:12px; font-weight:700; color:#fff; background:var(--muted);}
+  .qa-step-ico.good{background:var(--good);} .qa-step-ico.warning{background:var(--warning);} .qa-step-ico.critical{background:var(--critical);}
+  .qa-step-name{font-weight:600;}
+  .qa-step-note{font-size:13px; color:var(--muted);}
+  .qa-step-date{font-family:var(--font-data); font-size:12.5px; color:var(--ink-2); white-space:nowrap;}
+
+  .qa-sev-pills{display:flex; gap:8px; flex-wrap:wrap;}
+  .qa-sev{font-family:var(--font-data); font-size:12.5px; font-weight:600; border-radius:8px; padding:6px 12px; display:inline-flex; align-items:center; gap:7px; background:var(--surface-2); border:1px solid var(--hairline); color:var(--ink-2);}
+  .qa-sev .dot{width:7px; height:7px; border-radius:99px; background:var(--muted);}
+  .qa-sev.on.critical{background:var(--critical-wash); border-color:var(--critical-line); color:var(--critical);} .qa-sev.on.critical .dot{background:var(--critical);}
+  .qa-sev.on.warning{background:var(--warning-wash); border-color:var(--warning-line); color:var(--warning);} .qa-sev.on.warning .dot{background:var(--warning);}
+  .qa-sev.on.neutral{color:var(--ink);} .qa-sev.on.neutral .dot{background:var(--ink-2);}
+  .qa-incidents{display:flex; flex-direction:column; gap:16px;}
+  .qa-incident{background:var(--surface); border:1px solid var(--hairline); border-left:4px solid var(--critical); border-radius:var(--radius); box-shadow:var(--shadow-card);}
+  .qa-incident.warning{border-left-color:var(--warning);} .qa-incident.neutral{border-left-color:var(--muted);}
+  .qa-incident-head{display:flex; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid var(--hairline); flex-wrap:wrap;}
+  .qa-badge{font-family:var(--font-data); font-size:12px; font-weight:700; letter-spacing:.06em; color:#fff; border-radius:7px; padding:5px 10px; background:#dc2646; white-space:nowrap;}
+  .qa-badge.warning{background:#d97706;} .qa-badge.neutral{background:#64748b;} .qa-badge.good{background:#15803d;} .qa-badge.info{background:#2563eb;}
+  .qa-incident-title{font-size:17px; font-weight:600; flex:1 1 240px;}
+  .qa-time{font-family:var(--font-data); font-size:12.5px; font-weight:600; background:var(--surface-2); border:1px solid var(--hairline); border-radius:8px; padding:5px 10px; white-space:nowrap;}
+  .qa-incident-body{padding:16px 20px;}
+  .qa-grounds{margin-bottom:14px;} .qa-grounds b{font-weight:600;}
+  .qa-compare{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:620px){ .qa-compare{grid-template-columns:1fr;} }
+  .qa-compare > div{border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:13px 16px; background:var(--surface-2);}
+  .qa-compare > div.expected{background:var(--good-wash); border-color:var(--good-line);}
+  .qa-compare-label{font-family:var(--font-data); font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--critical); margin-bottom:6px;}
+  .qa-compare .expected .qa-compare-label{color:var(--good);}
+  .qa-compare .recorded-text{font-family:Georgia,"Times New Roman",serif; font-style:italic; font-size:15.5px;}
+  .qa-incident-foot{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; border-top:1px solid var(--hairline); margin-top:14px; padding-top:12px; font-family:var(--font-data); font-size:12.5px; color:var(--muted);}
+  .qa-incident-foot b{color:var(--ink); font-weight:600;}
+  .qa-empty-flags{color:var(--good); background:var(--good-wash); border:1px solid var(--good-line); border-radius:var(--radius-sm); padding:12px 16px;}
+
+  .qa-score-pill{font-family:var(--font-data); font-weight:600; font-size:13px; border-radius:9px; padding:8px 14px; border:1px solid var(--hairline); background:var(--surface-2); white-space:nowrap;}
+  .qa-score-pill.good{background:var(--good-wash); border-color:var(--good-line); color:var(--good);}
+  .qa-score-pill.warning{background:var(--warning-wash); border-color:var(--warning-line); color:var(--warning);}
+  .qa-score-pill.critical{background:var(--critical-wash); border-color:var(--critical-line); color:var(--critical);}
+  .qa-cats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; border-top:1px solid var(--hairline); padding-top:18px;}
+  @media (max-width:820px){ .qa-cats{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media (max-width:520px){ .qa-cats{grid-template-columns:1fr;} }
+  .qa-cat{border:1px solid var(--hairline); border-radius:var(--radius-sm); padding:15px 16px; min-width:0;}
+  .qa-cat.failed{background:var(--critical-wash); border-color:var(--critical-line);}
+  .qa-cat-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:8px;}
+  .qa-cat-name{font-weight:600; font-size:15px;}
+  .qa-cat.failed .qa-cat-name{color:var(--critical);}
+  .qa-cat-count{font-family:var(--font-data); font-size:11.5px; font-weight:600; border-radius:7px; padding:3px 8px; white-space:nowrap; background:var(--good-wash); border:1px solid var(--good-line); color:var(--good);}
+  .qa-cat-count.failed{background:var(--surface); border-color:var(--critical-line); color:var(--critical);}
+  .qa-cat-count.nd{background:var(--surface-2); border-color:var(--hairline); color:var(--muted);}
+  .qa-cat-text{font-size:13.5px; color:var(--ink-2); line-height:1.55;}
+  .qa-cat-text b{color:var(--critical); font-weight:600;}
+
+  .qa-actions{display:flex; flex-direction:column; gap:12px; border-top:1px solid var(--hairline); padding-top:18px;}
+  .qa-action{display:flex; align-items:flex-start; gap:14px; border-radius:var(--radius-sm); padding:14px 16px; border:1px solid var(--critical-line); background:var(--critical-wash);}
+  .qa-action.warning{border-color:var(--warning-line); background:var(--warning-wash);}
+  .qa-action.good{border-color:var(--good-line); background:var(--good-wash);}
+  .qa-action-text{padding-top:2px; font-size:14.5px;}
+  .qa-footer{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; border-top:1px solid var(--hairline); padding:16px 4px 0; font-family:var(--font-data); font-size:12.5px; color:var(--muted);}
+  .qa-footer .dot{display:inline-block; width:8px; height:8px; border-radius:99px; background:var(--good); margin-right:8px;}
+
   [hidden]{display:none !important;}
   .btn:disabled{opacity:.5; cursor:default;}
 
@@ -402,13 +562,14 @@
       <div class="card-head-row">
         <div>
           <div class="card-title">Batch report</div>
-          <div class="card-caption">Click an entry to see full details and log Registered / Recovered counts.</div>
+          <div class="card-caption">Click an entry to see full details and log Registered / Recovered counts, or open its QA report.</div>
         </div>
         <div class="download-group" id="downloadGroup">
           <button type="button" class="btn btn-ghost btn-small" id="refreshBtn">Refresh</button>
           <button type="button" class="btn btn-ghost btn-small" id="dlCsv" title="Downloads every saved entry, not just the filtered list">Download CSV File</button>
         </div>
       </div>
+      <div class="kpi-grid" id="batchKpis"></div>
       <div class="toolbar">
         <div class="search-field"><input type="text" id="entrySearch" placeholder="Search rep, month or joining date…" aria-label="Search entries"></div>
         <div class="filter-field">
@@ -445,9 +606,11 @@
               <th class="num">Registered/Recovered</th>
               <th>OJT status</th>
               <th>Exit date</th>
+              <th>Flags</th>
+              <th>QA report</th>
             </tr>
           </thead>
-          <tbody id="entryTbody"><tr><td colspan="7"><div class="empty-note">Loading entries…</div></td></tr></tbody>
+          <tbody id="entryTbody"><tr><td colspan="9"><div class="empty-note">Loading entries…</div></td></tr></tbody>
         </table>
       </div>
     </div>
@@ -487,8 +650,22 @@
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-primary btn-small" id="modalSaveBtn">Save updates</button>
+      <button type="button" class="btn btn-ghost btn-small" id="modalQaBtn">View QA report</button>
       <span class="modal-save-status" id="modalSaveStatus"></span>
       <button type="button" class="btn btn-danger-ghost btn-small" id="modalDeleteBtn" style="margin-left:auto;">Delete entry</button>
+    </div>
+  </div>
+</div>
+
+<div class="qa-overlay" id="qaOverlay" role="dialog" aria-modal="true" aria-label="QA report" hidden>
+  <div class="qa-shell">
+    <div class="qa-topbar">
+      <button type="button" class="btn btn-ghost btn-small" id="qaBackBtn">&larr; Back to report</button>
+      <button type="button" class="btn btn-ghost btn-small" id="qaDownloadTopBtn">Download HTML Report</button>
+    </div>
+    <div id="qaReport"></div>
+    <div class="qa-topbar" style="margin-top:18px;">
+      <button type="button" class="btn btn-ghost" id="qaDownloadBtn">Download HTML Report</button>
     </div>
   </div>
 </div>
@@ -577,7 +754,7 @@ let pollTimer = null;
 function startPolling(){
   stopPolling();
   pollTimer = setInterval(()=>{
-    if(document.visibilityState === 'visible' && overlay.hidden) loadEntries(true);
+    if(document.visibilityState === 'visible' && overlay.hidden && qaOverlay.hidden) loadEntries(true);
   }, 20000);
 }
 function stopPolling(){ if(pollTimer) clearInterval(pollTimer); pollTimer = null; }
@@ -594,6 +771,7 @@ async function loadEntries(quiet){
     renderTable();
     syncDownloadButtons();
     if(openId && !allDocs.find(d=> d.id===openId)) closeDetail();
+    if(qaId){ if(allDocs.find(d=> d.id===qaId)) renderQaReport(qaId); else closeQaReport(); }
   }catch(e){
     if(!quiet || !entriesLoaded){
       document.getElementById('dbBannerText').textContent = "Couldn't load entries: " + e.message;
@@ -744,13 +922,14 @@ function renderTable(){
   const rows = allDocs.filter(matchesFilters);
   document.getElementById('entryCount').textContent = `${rows.length} of ${allDocs.length} entr${allDocs.length===1?'y':'ies'}`;
   document.getElementById('clearFilters').hidden = !(searchQuery || filterFrc || filterOjt);
+  renderBatchKpis(rows);
 
   if(allDocs.length===0){
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-note">No entries yet — add one from the "Add entry" tab.</div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-note">No entries yet — add one from the "Add entry" tab.</div></td></tr>`;
     return;
   }
   if(rows.length===0){
-    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-note">No entries match the current search and filters.</div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-note">No entries match the current search and filters.</div></td></tr>`;
     return;
   }
 
@@ -769,16 +948,21 @@ function renderTable(){
         <td class="mono num">${(reg==null && rec==null) ? '—' : `${reg ?? '—'}/${rec ?? '—'}`}</td>
         <td>${ojtStatusPill(r.ojtStatus)}</td>
         <td class="mono">${r.ojtStatus==='Exit' ? fmtDate(r.exitDate) : '—'}</td>
+        <td>${flagsPill(analyzeRep(r).flags)}</td>
+        <td><button type="button" class="btn btn-ghost btn-small row-qa-btn" data-qa="${d.id}">Open</button></td>
       </tr>`;
   }).join('');
 }
 
 document.getElementById('entryTbody').addEventListener('click', (e)=>{
+  const qaBtn = e.target.closest('button[data-qa]');
+  if(qaBtn){ openQaReport(qaBtn.dataset.qa); return; }
   const row = e.target.closest('tr.entry-row');
   if(row) openDetail(row.dataset.id);
 });
 document.getElementById('entryTbody').addEventListener('keydown', (e)=>{
   if(e.key!=='Enter' && e.key!==' ') return;
+  if(e.target.closest('button')) return;
   const row = e.target.closest('tr.entry-row');
   if(row){ e.preventDefault(); openDetail(row.dataset.id); }
 });
@@ -883,7 +1067,11 @@ function closeDetail(){
 }
 document.getElementById('modalClose').addEventListener('click', closeDetail);
 overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeDetail(); });
-document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && !overlay.hidden) closeDetail(); });
+document.addEventListener('keydown', (e)=>{
+  if(e.key !== 'Escape') return;
+  if(!qaOverlay.hidden) closeQaReport();
+  else if(!overlay.hidden) closeDetail();
+});
 
 document.getElementById('modalSaveBtn').addEventListener('click', async ()=>{
   if(!openId) return;
@@ -928,6 +1116,500 @@ document.getElementById('modalDeleteBtn').addEventListener('click', async functi
     showStatus('error', "Couldn't delete that entry: " + err.message);
   }
 });
+
+/* ============================= QA-style report ============================= */
+// Rules behind the flags, checklist and actions. Everything is worked out from the saved entry.
+const PASS_SCORE = 7;   // an FRC round below this (out of 10) is flagged
+const SEVERITY = {
+  L3: {label:'L3 Critical', kind:'critical'},
+  L2: {label:'L2 Major',    kind:'warning'},
+  L1: {label:'L1 Minor',    kind:'neutral'},
+};
+const qaOverlay = document.getElementById('qaOverlay');
+let qaId = null;
+
+function initials(name){
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  return (parts.slice(0,2).map(w=> w[0]).join('') || '?').toUpperCase();
+}
+function daysBetween(a, b){
+  return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+}
+function fmtScore(v){ return v==null ? '—' : String(Math.round(v * 100) / 100); }
+function pct(n, d){ return d > 0 ? Math.round(n / d * 1000) / 10 : null; }
+function scoreKind(p){ return p==null ? 'neutral' : p >= PASS_SCORE * 10 ? 'good' : p >= 50 ? 'warning' : 'critical'; }
+
+function analyzeRep(r){
+  const today = todayIso();
+  const noOjt = r.frcStatus === 'Not Cleared';
+  const stats = r.checkpointStats || {};
+  const flags = [], actions = [], cats = [];
+  const flag = (sev, f)=> flags.push(Object.assign({sev}, f));
+
+  // --- FRC rounds
+  const rounds = FRC_KEYS.map((k, i)=> ({n:i+1, v:r[k]}));
+  const scored = rounds.filter(x=> x.v!=null);
+  const frcChecks = rounds.map(x=> ({
+    label:`FRC ${x.n} at or above ${PASS_SCORE}`,
+    state: x.v==null ? 'nd' : x.v >= PASS_SCORE ? 'pass' : 'fail',
+  }));
+  cats.push({name:'FRC Assessments', checks:frcChecks});
+  rounds.filter(x=> x.v!=null && x.v < PASS_SCORE).forEach(x=>{
+    flag('L2', {
+      category:'FRC Assessments', title:`FRC ${x.n} below pass mark`,
+      grounds:`Scored ${fmtScore(x.v)} in FRC round ${x.n}.`,
+      recorded:`FRC ${x.n}: ${fmtScore(x.v)} / 10`, expected:`At least ${PASS_SCORE} / 10 in every FRC round.`,
+      when: fmtDate(r.joiningDate),
+    });
+    actions.push({when:'SHORT-TERM', kind:'warning', text:`Coach on the topics covered in FRC ${x.n} (scored ${fmtScore(x.v)}/10) before the next checkpoint.`});
+  });
+
+  // --- FRC clearance
+  cats.push({name:'FRC Clearance', checks:[{
+    label:'FRC cleared',
+    state: r.frcStatus==='Cleared' ? 'pass' : r.frcStatus==='Not Cleared' ? 'fail' : 'nd',
+  }]});
+  if(noOjt){
+    flag('L3', {
+      category:'FRC Clearance', title:'FRC not cleared',
+      grounds:'The rep did not clear FRC, so they do not move on to OJT.',
+      recorded:'FRC status: Not Cleared', expected:'FRC status: Cleared before OJT starts.',
+      when: fmtDate(r.joiningDate),
+    });
+    actions.push({when:'IMMEDIATE', kind:'critical', text:'Review the FRC result with the TL and decide on a re-assessment or exit.'});
+  }else if(r.frcStatus==='Pending' || !r.frcStatus){
+    flag('L1', {
+      category:'FRC Clearance', title:'FRC result not recorded',
+      grounds:`FRC status is ${r.frcStatus ? 'still Pending' : 'blank'}.`,
+      recorded:`FRC status: ${r.frcStatus || 'not set'}`, expected:'FRC status: Cleared or Not Cleared.',
+      when: fmtDate(r.joiningDate),
+    });
+    actions.push({when:'SHORT-TERM', kind:'warning', text:'Record the final FRC result for this rep.'});
+  }
+
+  // --- OJT setup
+  const cpDatesSet = CHECKPOINTS.every(cp=> r[cp.key]);
+  cats.push({name:'OJT Setup', checks: noOjt ? [
+    {label:'OJT start date set', state:'nd'}, {label:'Checkpoint dates scheduled', state:'nd'},
+  ] : [
+    {label:'OJT start date set', state: r.ojtStart ? 'pass' : 'nd'},
+    {label:'Checkpoint dates scheduled', state: cpDatesSet ? 'pass' : 'nd'},
+  ]});
+
+  // --- checkpoints
+  let logged = 0;
+  CHECKPOINTS.forEach((cp, i)=>{
+    const date = r[cp.key];
+    const s = stats[cp.key] || {};
+    const due = !!date && date <= today;
+    const state = v => noOjt || !date ? 'nd' : v!=null ? 'pass' : due ? 'fail' : 'nd';
+    const checks = [
+      {label:'Registered count logged', state: state(s.registered)},
+      {label:'Recovered count logged', state: state(s.recovered)},
+    ];
+    if(!noOjt && s.registered!=null && s.recovered!=null) logged++;
+    cats.push({name:`Week ${[2,4,6][i]} Checkpoint`, checks, note: !noOjt && date && !due ? `Due ${fmtDate(date)}.` : ''});
+    if(checks.some(c=> c.state==='fail')){
+      const missing = checks.filter(c=> c.state==='fail').map(c=> c.label.split(' ')[0]).join(' and ');
+      flag('L1', {
+        category:`Week ${[2,4,6][i]} Checkpoint`, title:`${cp.label} not logged`,
+        grounds:`The checkpoint was due on ${fmtDate(date)} but ${missing} ${missing.includes('and') ? 'are' : 'is'} missing.`,
+        recorded:`Registered: ${s.registered ?? 'blank'} · Recovered: ${s.recovered ?? 'blank'}`,
+        expected:'Both counts logged once the checkpoint date has passed.',
+        when: fmtDate(date),
+      });
+      actions.push({when:'SHORT-TERM', kind:'warning', text:`Log the Registered / Recovered counts for the ${cp.label.toLowerCase()} (due ${fmtDate(date)}).`});
+    }
+  });
+
+  // --- final outcome
+  cats.push({name:'Final Outcome', checks:[{
+    label:'Cleared OJT',
+    state: noOjt ? 'nd' : r.ojtStatus==='Cleared' ? 'pass' : (r.ojtStatus==='Exit' || r.ojtStatus==='OJT Extended') ? 'fail' : 'nd',
+  }]});
+  if(r.ojtStatus==='Exit'){
+    flag('L3', {
+      category:'Final Outcome', title:'Rep exited',
+      grounds:`Final status after OJT is Exit${r.exitDate ? `, dated ${fmtDate(r.exitDate)}` : ''}.`,
+      recorded:'Final status: Exit', expected:'Final status: Cleared.',
+      when: fmtDate(r.exitDate),
+    });
+    actions.push({when:'IMMEDIATE', kind:'critical', text:`Close out the exit${r.exitDate ? ` dated ${fmtDate(r.exitDate)}` : ''} with the TL and record the reason.`});
+  }else if(r.ojtStatus==='OJT Extended'){
+    flag('L2', {
+      category:'Final Outcome', title:'OJT extended',
+      grounds:'The rep needs more time in OJT before clearing.',
+      recorded:'Final status: OJT Extended', expected:'Final status: Cleared.',
+      when: fmtDate(r.cp6),
+    });
+    actions.push({when:'SHORT-TERM', kind:'warning', text:'Agree targets and a review date for the extended OJT.'});
+  }
+
+  const order = {L3:0, L2:1, L1:2};
+  flags.sort((a, b)=> order[a.sev] - order[b.sev]);
+  const actionOrder = {IMMEDIATE:0, 'SHORT-TERM':1, ROUTINE:2};
+  actions.sort((a, b)=> actionOrder[a.when] - actionOrder[b.when]);
+  if(actions.length === 0) actions.push({when:'ROUTINE', kind:'good', text:'No issues found. Keep logging checkpoint counts as they come in.'});
+
+  const all = cats.flatMap(c=> c.checks);
+  const passed = all.filter(c=> c.state==='pass').length;
+  const failed = all.filter(c=> c.state==='fail').length;
+  const counts = {L3:0, L2:0, L1:0};
+  flags.forEach(f=> counts[f.sev]++);
+  const reg = sumCounts(r, 'registered'), rec = sumCounts(r, 'recovered');
+  return {
+    noOjt, flags, counts, actions, cats, scored, logged, reg, rec,
+    checks: {total: all.length, passed, failed, nd: all.length - passed - failed, score: pct(passed, passed + failed)},
+    composite: r.avgScore==null ? null : Math.round(r.avgScore * 100) / 10,
+    recovery: reg ? pct(rec || 0, reg) : null,
+  };
+}
+
+function verdictOf(a){
+  if(a.counts.L3) return {kind:'critical', chip:'L3 Escalation', line:'L3 present — escalate to the TL'};
+  if(a.counts.L2) return {kind:'warning', chip:'L2 Review', line:'L2 present (no L3) — coach and review'};
+  if(a.counts.L1) return {kind:'neutral', chip:'L1 Follow-up', line:'Only minor follow-ups — update the record'};
+  return {kind:'good', chip:'On track', line:'No flags — rep is on track'};
+}
+
+function flagsPill(flags){
+  if(!flags.length) return statusPill('good', 'None');
+  const c = {L3:0, L2:0, L1:0};
+  flags.forEach(f=> c[f.sev]++);
+  const top = c.L3 ? 'L3' : c.L2 ? 'L2' : 'L1';
+  const detail = ['L3','L2','L1'].filter(k=> c[k]).map(k=> `${c[k]} ${k}`).join(', ');
+  return `<span title="${detail}">${statusPill(SEVERITY[top].kind, `${flags.length} · ${top}`)}</span>`;
+}
+
+/* ---------- batch summary on the Report tab ---------- */
+function renderBatchKpis(rows){
+  const el = document.getElementById('batchKpis');
+  el.hidden = allDocs.length === 0;
+  if(el.hidden) return;
+  const rs = rows.map(d=> d.data);
+  const withFrc = rs.filter(r=> r.frcStatus==='Cleared' || r.frcStatus==='Not Cleared');
+  const cleared = withFrc.filter(r=> r.frcStatus==='Cleared').length;
+  const clearRate = pct(cleared, withFrc.length);
+  const avgs = rs.map(r=> r.avgScore).filter(v=> v!=null);
+  const avg = avgs.length ? avgs.reduce((a, b)=> a + b, 0) / avgs.length : null;
+  const outcome = k=> rs.filter(r=> r.ojtStatus===k).length;
+  let reg = 0, rec = 0;
+  rs.forEach(r=>{ reg += sumCounts(r, 'registered') || 0; rec += sumCounts(r, 'recovered') || 0; });
+  const c = {L3:0, L2:0, L1:0};
+  let flagged = 0;
+  rs.forEach(r=>{ const f = analyzeRep(r).flags; if(f.length) flagged++; f.forEach(x=> c[x.sev]++); });
+  const kpi = (kind, label, value, sub)=> `<div class="kpi ${kind}"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></div>`;
+  el.innerHTML = [
+    kpi('', 'Reps in view', rows.length, `${allDocs.length} saved in total`),
+    kpi(clearRate==null ? '' : clearRate >= 70 ? 'good' : 'warning', 'FRC cleared',
+        clearRate==null ? '—' : `${clearRate}%`, `${cleared} of ${withFrc.length} with a result`),
+    kpi(avg==null ? '' : avg >= PASS_SCORE ? 'good' : 'warning', 'Avg FRC score',
+        avg==null ? '—' : `${fmtScore(avg)} <small>/ 10</small>`, `pass mark ${PASS_SCORE}`),
+    kpi('', 'Final status', `${outcome('Cleared')} <small>cleared</small>`,
+        `${outcome('Exit')} exit · ${outcome('OJT Extended')} extended`),
+    kpi('', 'Registered / Recovered', `${reg.toLocaleString()} / ${rec.toLocaleString()}`,
+        reg ? `recovery rate ${pct(rec, reg)}%` : 'no counts logged yet'),
+    kpi(c.L3 ? 'critical' : c.L2 ? 'warning' : flagged ? '' : 'good', 'Flags',
+        `${flagged} <small>rep${flagged===1 ? '' : 's'} flagged</small>`, `${c.L3} L3 · ${c.L2} L2 · ${c.L1} L1`),
+  ].join('');
+}
+
+/* ---------- full report for one rep ---------- */
+function ringSvg(p, kind){
+  const R = 54, C = 2 * Math.PI * R;
+  const color = {good:'var(--good)', warning:'var(--warning)', critical:'var(--critical)', neutral:'var(--muted)'}[kind];
+  const len = p==null ? 0 : Math.max(0, Math.min(100, p)) / 100 * C;
+  return `<svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+    <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--hairline)" stroke-width="10"/>
+    <circle cx="66" cy="66" r="${R}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${len} ${C}"/>
+  </svg>`;
+}
+
+function gradeOf(p){
+  if(p==null) return 'Not graded — no FRC scores';
+  if(p >= 85) return 'Grade A — Excellent';
+  if(p >= 70) return 'Grade B — Good';
+  if(p >= 55) return 'Grade C — Average';
+  if(p >= 40) return 'Grade D — Poor';
+  return 'Grade F — Critical';
+}
+
+// Steps for the OJT tab: start, three checkpoints, final status.
+function journeySteps(r, a, today){
+  const stats = r.checkpointStats || {};
+  if(a.noOjt) return [{icon:'✕', kind:'critical', name:'FRC not cleared', note:'The rep does not move on to OJT.', date:fmtDate(r.joiningDate)}];
+  const steps = [{
+    icon: r.ojtStart && r.ojtStart <= today ? '✓' : '·', kind: r.ojtStart && r.ojtStart <= today ? 'good' : '',
+    name:'OJT start', note: r.ojtStart ? (r.ojtStart <= today ? 'Started.' : 'Scheduled.') : 'No start date set.', date: fmtDate(r.ojtStart),
+  }];
+  CHECKPOINTS.forEach(cp=>{
+    const s = stats[cp.key] || {};
+    const date = r[cp.key];
+    const done = s.registered!=null && s.recovered!=null;
+    const due = !!date && date <= today;
+    steps.push({
+      icon: done ? '✓' : due ? '!' : '·', kind: done ? 'good' : due ? 'warning' : '',
+      name: cp.label,
+      note: done ? `${s.registered} registered · ${s.recovered} recovered${s.registered ? ` (${pct(s.recovered, s.registered)}%)` : ''}`
+           : due ? 'Due — counts not logged yet.' : date ? 'Not due yet.' : 'No date set.',
+      date: fmtDate(date),
+    });
+  });
+  const fs = r.ojtStatus;
+  steps.push({
+    icon: fs==='Cleared' ? '✓' : fs==='Exit' ? '✕' : fs ? '!' : '·',
+    kind: fs==='Cleared' ? 'good' : fs==='Exit' ? 'critical' : fs ? 'warning' : '',
+    name:'Final status after OJT', note: fs ? esc(fs) : 'Not decided yet.',
+    date: fs==='Exit' ? fmtDate(r.exitDate) : '',
+  });
+  return steps;
+}
+
+function synthesisOf(r, a){
+  const name = esc(r.repName || 'This rep');
+  const parts = [];
+  parts.push(`${name} joined ${r.vertical ? esc(r.vertical) : 'training'}${r.joiningDate ? ` on ${fmtDate(r.joiningDate)}` : ''}.`);
+  if(a.scored.length){
+    parts.push(`Averaged ${fmtScore(r.avgScore)}/10 across ${a.scored.length} FRC round${a.scored.length===1 ? '' : 's'}; FRC status is ${r.frcStatus || 'not recorded'}.`);
+  }else{
+    parts.push(`No FRC scores recorded yet; FRC status is ${r.frcStatus || 'not recorded'}.`);
+  }
+  if(a.noOjt) parts.push('Did not move on to OJT.');
+  else if(r.ojtStart) parts.push(`Started OJT on ${fmtDate(r.ojtStart)}, with ${a.logged} of 3 checkpoints logged${a.reg!=null ? ` (${a.reg} registered, ${a.rec ?? 0} recovered)` : ''}.`);
+  if(r.ojtStatus==='Exit') parts.push(`Exited${r.exitDate ? ` on ${fmtDate(r.exitDate)}` : ''}.`);
+  else if(r.ojtStatus==='Cleared') parts.push('Cleared OJT.');
+  else if(r.ojtStatus==='OJT Extended') parts.push('OJT has been extended.');
+  parts.push(a.flags.length ? `${a.flags.length} flag${a.flags.length===1 ? '' : 's'} need${a.flags.length===1 ? 's' : ''} attention.` : 'No flags raised.');
+  return parts.join(' ');
+}
+
+function catHtml(c){
+  const n = s=> c.checks.filter(x=> x.state===s);
+  const pass = n('pass'), fail = n('fail'), nd = n('nd');
+  const bits = [];
+  if(fail.length) bits.push(`${fail.length} failed`);
+  if(pass.length) bits.push(`${pass.length} passed`);
+  if(nd.length) bits.push(`${nd.length} n/d`);
+  const countKind = fail.length ? 'failed' : pass.length ? '' : 'nd';
+  let text = '';
+  if(fail.length) text += `<b>Failed:</b> ${fail.map(x=> x.label).join('; ')}. `;
+  if(nd.length) text += `Not recorded: ${nd.map(x=> x.label).join('; ')}.`;
+  if(!fail.length && !nd.length) text = 'All checks in this category passed.';
+  if(c.note) text += ` ${c.note}`;
+  return `<div class="qa-cat${fail.length ? ' failed' : ''}">
+      <div class="qa-cat-head"><div class="qa-cat-name">${c.name}</div><span class="qa-cat-count ${countKind}">${bits.join(' · ')}</span></div>
+      <div class="qa-cat-text">${text}</div>
+    </div>`;
+}
+
+function renderQaReport(id){
+  const doc = allDocs.find(d=> d.id===id);
+  if(!doc) return false;
+  const r = doc.data;
+  const a = analyzeRep(r);
+  const v = verdictOf(a);
+  const today = todayIso();
+  const sevKind = s=> SEVERITY[s].kind;
+
+  const best = a.scored.slice().sort((x, y)=> y.v - x.v)[0];
+  const worst = a.scored.slice().sort((x, y)=> x.v - y.v)[0];
+  const endDay = r.ojtStatus==='Exit' && r.exitDate ? r.exitDate : today;
+  const days = r.joiningDate ? Math.max(0, daysBetween(r.joiningDate, endDay)) : null;
+  const ojtWeek = r.ojtStart && r.ojtStart <= today ? Math.floor(daysBetween(r.ojtStart, endDay) / 7) + 1 : null;
+  const kpi = (kind, label, value, sub, text)=> `<div class="kpi ${kind}"><div class="kpi-label">${label}</div><div class="kpi-value${text ? ' text' : ''}">${value}</div><div class="kpi-sub">${sub}</div></div>`;
+
+  const incident = (f, i)=> `<div class="qa-incident ${sevKind(f.sev)}">
+      <div class="qa-incident-head">
+        <span class="qa-badge ${sevKind(f.sev)}">${SEVERITY[f.sev].label.toUpperCase()}</span>
+        <div class="qa-incident-title">Flag #${i+1}: ${esc(f.category)} — ${esc(f.title)}</div>
+        <span class="qa-time">${f.when || '—'}</span>
+      </div>
+      <div class="qa-incident-body">
+        <div class="qa-grounds"><b>Grounds:</b> ${esc(f.grounds)}</div>
+        <div class="qa-compare">
+          <div><div class="qa-compare-label">Recorded</div><div class="recorded-text">${esc(f.recorded)}</div></div>
+          <div class="expected"><div class="qa-compare-label">Expected</div><div>${esc(f.expected)}</div></div>
+        </div>
+        <div class="qa-incident-foot"><span>Category <b>${esc(f.category)} — ${esc(f.title)}</b></span><span>Severity <b>${SEVERITY[f.sev].label.replace(' ', ' — ')}</b></span></div>
+      </div>
+    </div>`;
+
+  const frcCat = a.cats[0].checks;
+  const frcPassed = frcCat.filter(c=> c.state==='pass').length;
+  const frcScored = frcCat.filter(c=> c.state!=='nd').length;
+
+  document.getElementById('qaReport').innerHTML = `<div class="qa-report">
+    <div class="qa-bar">
+      <div class="qa-bar-main">
+        <div class="qa-logo">TQ</div>
+        <span class="qa-brand">Training QA</span><span class="qa-tag">REPORT</span>
+        <span class="qa-slash">/</span>
+        <span class="qa-subject">${esc(r.repName || 'Unnamed rep')}${r.repEmail ? ` — ${esc(r.repEmail)}` : ''}</span>
+        <div class="qa-bar-chips">
+          <span class="qa-chip ${v.kind}"><span class="dot"></span>${v.chip}</span>
+          <span class="qa-chip">${r.avgScore==null ? 'No FRC score' : `${fmtScore(r.avgScore)} / 10`}</span>
+        </div>
+      </div>
+      <div class="qa-bar-meta">
+        <span>Record <b>${esc(r.repName || '—')}</b></span>
+        <span>Joining: <b>${fmtDate(r.joiningDate)}</b></span>
+        <span>OJT start: <b>${a.noOjt ? 'n/a' : fmtDate(r.ojtStart)}</b></span>
+        <span>Final status: <b>${esc(r.ojtStatus || '—')}</b></span>
+        <span>Rules: pass mark ${PASS_SCORE}/10 · 3 checkpoints</span>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <span class="qa-eyebrow"><span class="dot"></span>${esc(r.vertical || 'No vertical')} · ${r.joiningDate || 'no joining date'}</span>
+      <div class="qa-title">${esc(r.repName || 'Unnamed rep')}</div>
+      <div class="qa-people">
+        <span class="qa-person"><span class="qa-avatar">${esc(initials(r.repName))}</span>${esc(r.repName || '—')}<span class="qa-role">Rep</span></span>
+        <span aria-hidden="true" style="color:var(--muted)">&rarr;</span>
+        <span class="qa-person"><span class="qa-avatar alt">${esc(initials(r.vertical || 'V'))}</span>${esc(r.vertical || '—')}<span class="qa-role alt">Vertical</span></span>
+      </div>
+      <div class="qa-synthesis"><b>Executive synthesis:</b> ${synthesisOf(r, a)}</div>
+      <div class="qa-score">
+        <div class="qa-score-label">Composite training score</div>
+        <div class="qa-ring">${ringSvg(a.composite, scoreKind(a.composite))}
+          <div class="qa-ring-text"><div class="qa-ring-num">${a.composite==null ? '—' : Math.round(a.composite)}</div><div class="qa-ring-sub">/ 100 PTS</div></div>
+        </div>
+        <div class="qa-grade ${scoreKind(a.composite)}">${gradeOf(a.composite)}</div>
+        <div class="qa-score-split">
+          <div class="qa-split-box"><div class="qa-split-label">FRC average</div><div class="qa-split-value">${a.composite==null ? '—' : `${a.composite}%`} <small>(${fmtScore(r.avgScore)}/10)</small></div></div>
+          <div class="qa-split-box"><div class="qa-split-label">Recovery rate</div><div class="qa-split-value">${a.recovery==null ? '—' : `${a.recovery}%`} <small>(${a.rec ?? '—'}/${a.reg ?? '—'})</small></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-stats">
+      ${kpi('', 'Days in training', days==null ? '—' : days, r.joiningDate ? `joined ${fmtDate(r.joiningDate)}` : 'no joining date')}
+      ${kpi(a.noOjt ? '' : 'good', 'OJT progress', a.noOjt ? 'No OJT' : ojtWeek ? `Week ${ojtWeek}` : 'Not started', a.noOjt ? 'FRC not cleared' : r.ojtStart ? `started ${fmtDate(r.ojtStart)}` : 'no start date')}
+      ${kpi('', 'Registered / Recovered', `${a.reg ?? '—'} / ${a.rec ?? '—'}`, a.recovery==null ? 'no counts logged' : `${a.recovery}% recovered`)}
+      ${kpi('good', 'Strongest FRC', best ? `FRC ${best.n}` : '—', best ? `${fmtScore(best.v)} / 10` : 'no scores', true)}
+      ${kpi('warning', 'Weakest FRC', worst ? `FRC ${worst.n}` : '—', worst ? `${fmtScore(worst.v)} / 10` : 'no scores', true)}
+      ${kpi(a.noOjt ? '' : 'good', 'Checkpoints', a.noOjt ? 'n/a' : `${a.logged} / 3`, a.noOjt ? 'no OJT' : 'logged')}
+    </div>
+
+    <div class="qa-tabs">
+    <input type="radio" class="qa-radio" name="qaTab" id="qaTab0" checked>
+    <input type="radio" class="qa-radio" name="qaTab" id="qaTab1">
+    <input type="radio" class="qa-radio" name="qaTab" id="qaTab2">
+    <div class="qa-nav">
+      <label for="qaTab0"><span>Flags &amp; Compliance</span><span class="qa-chip">${a.flags.length} flagged · ${a.checks.passed}/${a.checks.total} pass</span></label>
+      <label for="qaTab1"><span>FRC Assessment</span><span class="qa-chip">${frcPassed} / ${frcScored} rounds passed</span></label>
+      <label for="qaTab2"><span>OJT &amp; Checkpoints</span><span class="qa-chip">${a.noOjt ? 'no OJT' : `${a.logged}/3 logged`}</span></label>
+    </div>
+    <div class="qa-panels">
+    <div class="qa-panel qa-p0">
+    <div class="qa-card" id="qaFlags">
+      <div class="qa-card-head" style="margin-bottom:0">
+        <div><div class="qa-card-title">Audited Training Flag Log</div>
+          <div class="qa-card-caption">${a.flags.length} flagged · rep record checked against training rules</div></div>
+        <div class="qa-sev-pills">${['L3','L2','L1'].map(s=> `<span class="qa-sev ${sevKind(s)}${a.counts[s] ? ' on' : ''}"><span class="dot"></span>${a.counts[s]} ${SEVERITY[s].label}</span>`).join('')}</div>
+      </div>
+    </div>
+    ${a.flags.length ? `<div class="qa-incidents">${a.flags.map(incident).join('')}</div>` : `<div class="qa-empty-flags">No flags — every recorded check is within the training rules.</div>`}
+
+    <div class="qa-card" id="qaChecklist">
+      <div class="qa-card-head">
+        <div><div class="qa-card-title">Training Quality Checklist</div>
+          <div class="qa-card-caption">${a.cats.length} categories · ${a.checks.total} checks · ${a.checks.passed} passed · ${a.checks.failed} failed · ${a.checks.nd} not recorded</div></div>
+        <span class="qa-score-pill ${scoreKind(a.checks.score)}">Checklist score ${a.checks.score==null ? '—' : `${a.checks.score}%`}</span>
+      </div>
+      <div class="qa-cats">${a.cats.map(catHtml).join('')}</div>
+    </div>
+
+    <div class="qa-card" id="qaActions">
+      <div class="qa-card-head">
+        <div><div class="qa-card-title">Recommended Actions &amp; Remediation Plan</div>
+          <div class="qa-card-caption">${v.line}</div></div>
+        <span class="qa-score-pill ${v.kind==='good' ? 'good' : v.kind==='neutral' ? 'warning' : 'critical'}">${v.kind==='good' ? 'No action needed' : 'Action required'}</span>
+      </div>
+      <div class="qa-actions">${a.actions.map(x=> `<div class="qa-action ${x.kind}"><span class="qa-badge ${x.kind==='good' ? 'good' : x.kind}">${x.when}</span><div class="qa-action-text">${x.text}</div></div>`).join('')}</div>
+    </div>
+    </div>
+
+    <div class="qa-panel qa-p1">
+    <div class="qa-card">
+      <div class="qa-card-head">
+        <div><div class="qa-card-title">FRC Assessment Breakdown</div>
+          <div class="qa-card-caption">${a.scored.length} of 4 rounds scored · pass mark ${PASS_SCORE}/10 · FRC status ${esc(r.frcStatus || 'not recorded')}</div></div>
+        <span class="qa-score-pill ${scoreKind(a.composite)}">Average ${fmtScore(r.avgScore)} / 10</span>
+      </div>
+      <div class="qa-bars">${FRC_KEYS.map((k, i)=>{
+        const val = r[k];
+        const kind = val==null ? 'neutral' : val >= PASS_SCORE ? 'good' : val >= 5 ? 'warning' : 'critical';
+        const color = {good:'var(--good)', warning:'var(--warning)', critical:'var(--critical)', neutral:'var(--muted)'}[kind];
+        return `<div class="qa-bar-row">
+          <div class="qa-bar-name">FRC ${i+1}</div>
+          <div class="qa-track"><span style="width:${val==null ? 0 : Math.min(100, val * 10)}%; background:${color}"></span></div>
+          <div class="qa-bar-note">${val==null ? 'not scored' : `${fmtScore(val)} / 10 · ${val >= PASS_SCORE ? 'passed' : 'below pass'}`}</div>
+        </div>`;
+      }).join('')}</div>
+    </div>
+    </div>
+
+    <div class="qa-panel qa-p2">
+    <div class="qa-card">
+      <div class="qa-card-head">
+        <div><div class="qa-card-title">OJT Journey</div>
+          <div class="qa-card-caption">${a.noOjt ? 'FRC not cleared — no OJT' : `${a.logged} of 3 checkpoints logged · ${a.reg ?? 0} registered · ${a.rec ?? 0} recovered`}</div></div>
+        <span class="qa-score-pill ${r.ojtStatus==='Cleared' ? 'good' : r.ojtStatus==='Exit' ? 'critical' : r.ojtStatus ? 'warning' : ''}">${esc(r.ojtStatus || 'In progress')}</span>
+      </div>
+      <div class="qa-steps">${journeySteps(r, a, today).map(st=> `<div class="qa-step">
+          <span class="qa-step-ico ${st.kind}">${st.icon}</span>
+          <div><div class="qa-step-name">${st.name}</div><div class="qa-step-note">${st.note}</div></div>
+          <span class="qa-step-date">${st.date}</span>
+        </div>`).join('')}</div>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="qa-footer"><span><span class="dot"></span>Training Batch Tracker · QA view</span><span>${today}</span></div>
+  </div>`;
+  return true;
+}
+
+function openQaReport(id){
+  if(!renderQaReport(id)) return;
+  qaId = id;
+  qaOverlay.hidden = false;
+  qaOverlay.scrollTop = 0;
+  document.getElementById('qaBackBtn').focus();
+}
+function closeQaReport(){
+  qaOverlay.hidden = true;
+  qaId = null;
+}
+document.getElementById('qaBackBtn').addEventListener('click', closeQaReport);
+document.getElementById('modalQaBtn').addEventListener('click', ()=>{ if(openId) openQaReport(openId); });
+
+// Saves the report as a single HTML file that opens on its own (same look, no app needed).
+function downloadQaReport(){
+  const doc = allDocs.find(d=> d.id===qaId);
+  if(!doc) return;
+  const css = document.querySelector('head style').textContent;
+  const body = document.getElementById('qaReport').innerHTML;
+  const name = doc.data.repName || 'rep';
+  const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training QA report — ${esc(name)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>${css}</style></head>
+<body><div class="shell">${body}</div></body></html>`;
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'rep';
+  const url = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `qa-report-${slug}-${todayIso()}.html`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=> URL.revokeObjectURL(url), 1000);
+}
+document.getElementById('qaDownloadBtn').addEventListener('click', downloadQaReport);
+document.getElementById('qaDownloadTopBtn').addEventListener('click', downloadQaReport);
 
 /* ============================= export (CSV) ============================= */
 function cpStat(r, cp, kind){ const s = r.checkpointStats && r.checkpointStats[cp]; return s ? s[kind] : null; }
